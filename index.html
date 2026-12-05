@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Drafter & Estimator RAB Profesional | Studio Arsitektur & Teknik</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0B192C',
+                            900: '#070F1E',
+                            950: '#030712',
+                        },
+                        gold: {
+                            400: '#F1C40F',
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070F1E;
+            color: #E2E8F0;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF7AD 0%, #D4AF37 50%, #AA8C2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border {
+            border-image: linear-gradient(to right, #D4AF37, #4A5568) 1;
+        }
+        .glass-card {
+            background: rgba(11, 25, 44, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-navy-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/10 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid font-bold text-navy-900 fa-drafting-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold tracking-wider text-white block leading-none">ARCHI<span class="text-gold-500">ESTIMATE</span></span>
+                        <span class="text-[10px] text-slate-400 tracking-widest uppercase">Drafter & RAB Specialist</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#home" class="hover:text-gold-400 transition-colors">Beranda</a>
+                    <a href="#layanan" class="hover:text-gold-400 transition-colors">Layanan</a>
+                    <a href="#portofolio" class="hover:text-gold-400 transition-colors">Portofolio</a>
+                    <a href="#kalkulator" class="hover:text-gold-400 transition-colors flex items-center gap-1.5 text-gold-400">
+                        <i class="fa-solid fa-calculator text-xs"></i> Hitung RAB
+                    </a>
+                    <a href="#kontak" class="hover:text-gold-400 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA Button Header -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20konsultasi%20mengenai%20jasa%20gambar%20dan%20RAB." target="_blank" 
+                       class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-semibold text-sm hover:brightness-110 transition-all shadow-md shadow-gold-500/20 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Konsultasi Gratis
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-slate-800">Beranda</a>
+            <a href="#layanan" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-slate-800">Layanan</a>
+            <a href="#portofolio" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-slate-800">Portofolio</a>
+            <a href="#kalkulator" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-gold-400 hover:bg-slate-800">Kalkulator Estimasi RAB</a>
+            <a href="#kontak" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:bg-slate-800">Kontak & Penawaran</a>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20konsultasi%20jasa%20gambar/RAB" target="_blank"
+               class="block w-full text-center px-4 py-3 rounded-lg bg-gold-500 text-navy-950 font-bold text-sm">
+               <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Langsung
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-900">
+        <!-- Grid overlay pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:36px_36px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                
+                <div class="md:col-span-7 space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-check-circle"></i> Drafter 2D/3D & Estimator RAB Terpercaya
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                        Jasa Gambar Kerja & <br class="hidden sm:inline"/>
+                        <span class="gold-gradient-text">Rencana Anggaran Biaya (RAB)</span> Presisi
+                    </h1>
+                    
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl font-light leading-relaxed mx-auto md:mx-0">
+                        Hindari pembengkakan biaya renovasi & pembangunan rumah. Kami menyajikan gambar kerja detail standar IMB/PBG serta perhitungan material & upah kerja yang presisi dan akurat.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4">
+                        <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20konsultasi%20rencana%20bangun/renovasi." target="_blank"
+                           class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-bold text-base hover:shadow-lg hover:shadow-gold-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                           <i class="fa-brands fa-whatsapp text-xl"></i> Konsultasi Proyek Sekarang
+                        </a>
+                        <a href="#kalkulator" 
+                           class="w-full sm:w-auto px-8 py-4 rounded-xl border border-slate-700 bg-navy-800/80 hover:bg-slate-800 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                           <i class="fa-solid fa-calculator text-gold-400"></i> Simulasi Biaya RAB
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-slate-800/80 max-w-lg mx-auto md:mx-0 text-center md:text-left">
+                        <div>
+                            <span class="text-2xl font-bold text-white block">150+</span>
+                            <span class="text-xs text-slate-400">Gambar Kerja Selesai</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-bold text-gold-400 block">99%</span>
+                            <span class="text-xs text-slate-400">Presisi Volume Material</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-bold text-white block">&lt; 3 Hari</span>
+                            <span class="text-xs text-slate-400">Estimasi RAB Cepat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic / Blueprint Preview -->
+                <div class="md:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-gold-500 to-blue-600 opacity-30 blur-lg"></div>
+                        <div class="relative rounded-2xl bg-navy-800 border border-slate-700/80 p-3 shadow-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Desain Rumah Modern Minimalis" 
+                                 class="rounded-xl w-full h-80 object-cover"
+                                 onerror="this.src='https://placehold.co/800x600/0B192C/D4AF37?text=Gambar+Kerja+2D/3D+RAB'">
+                            
+                            <!-- Floating Tag -->
+                            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl glass-card text-xs space-y-1">
+                                <div class="flex items-center justify-between text-gold-400 font-semibold">
+                                    <span><i class="fa-solid fa-file-invoice-dollar mr-1"></i> Format Excel & PDF</span>
+                                    <span>RAB + Gambar 2D</span>
+                                </div>
+                                <p class="text-slate-300 text-[11px]">Rincian volume material terpisah dengan upah borongan secara transparan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN UTAMA -->
+    <section id="layanan" class="py-20 bg-navy-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-gold-400">Layanan Profesional</h2>
+                <p class="text-3xl font-extrabold text-white sm:text-4xl">Solusi Perencanaan Bangunan Lengkap</p>
+                <p class="text-slate-400 text-sm sm:text-base">Layanan teknis terstruktur untuk membantu pemilik rumah, kontraktor, maupun pengembang perumahan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card rounded-2xl p-8 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Gambar Kerja 2D Bestek</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Gambar detail arsitektur, struktur, & MEP siap pakai untuk acuan tukang di lapangan maupun pengurusan izin bangunan (PBG/IMB).
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Denah, Tampak, & Potongan</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Rencana Pondasi & Pembesian</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Rencana Instalasi Listrik & Air</li>
+                        </ul>
+                    </div>
+                    <a href="#kontak" class="text-sm font-semibold text-gold-400 hover:text-gold-300 inline-flex items-center gap-2">Pesan Gambar Kerja <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card rounded-2xl p-8 transition-all hover:-translate-y-1 border-gold-500/40 relative flex flex-col justify-between">
+                    <span class="absolute -top-3 right-6 bg-gold-500 text-navy-950 font-bold text-[10px] uppercase px-3 py-1 rounded-full">Paling Diminati</span>
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Penyusunan RAB Detail</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Perhitungan Rencana Anggaran Biaya rinci berdasarkan harga material lokal (SNI) & upah kerja borongan/harian.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Rekapitulasi Volume Material Murni</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Pemisahan Biaya Upah Tukang</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Master File Excel (Bisa Edit)</li>
+                        </ul>
+                    </div>
+                    <a href="#kontak" class="text-sm font-semibold text-gold-400 hover:text-gold-300 inline-flex items-center gap-2">Pesan Penyusunan RAB <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card rounded-2xl p-8 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Visualisasi 3D Render</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Visualisasi bentuk fisik bangunan secara nyata dalam format 3D eksterior & interior untuk gambaran hasil akhir proyek Anda.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Model 3D SketchUp / Revit</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> High-Resolution Rendering</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Kombinasi Warna & Material</li>
+                        </ul>
+                    </div>
+                    <a href="#kontak" class="text-sm font-semibold text-gold-400 hover:text-gold-300 inline-flex items-center gap-2">Pesan Visual 3D <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTOFOLIO GALERI WITH FILTER -->
+    <section id="portofolio" class="py-20 bg-navy-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gold-400">Portofolio Pekerjaan</h2>
+                    <p class="text-3xl font-extrabold text-white mt-2">Hasil Gambar & Studi RAB</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="portfolioFilter">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold bg-gold-500 text-navy-950 transition-all">Semua Proyek</button>
+                    <button data-filter="rumah" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-navy-800 text-slate-300 hover:bg-slate-700 transition-all">Rumah Tinggal</button>
+                    <button data-filter="perumahan" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-navy-800 text-slate-300 hover:bg-slate-700 transition-all">Tipe Perumahan</button>
+                    <button data-filter="rab" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-navy-800 text-slate-300 hover:bg-slate-700 transition-all">Dokumen RAB</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+                <!-- Item 1 -->
+                <div class="portfolio-item rumah group rounded-xl bg-navy-800 border border-slate-700/60 overflow-hidden cursor-pointer" 
+                     onclick="openLightbox('Rumah Minimalis Modern 2 Lantai', 'Gambar Kerja 2D Bestek + RAB Komplit', 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80')">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" alt="Rumah Minimalis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-navy-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-bold text-xs"><i class="fa-solid fa-search-plus"></i> Lihat Detail</span>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-1">
+                        <span class="text-[10px] font-bold text-gold-400 uppercase tracking-wider">Rumah Tinggal</span>
+                        <h4 class="text-base font-bold text-white">Desain & RAB Rumah Tipe 120/150</h4>
+                        <p class="text-slate-400 text-xs">Perencanaan lengkap 2 lantai + RAB Material & Tukang.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item perumahan group rounded-xl bg-navy-800 border border-slate-700/60 overflow-hidden cursor-pointer"
+                     onclick="openLightbox('Perumahan Subsidi Tipe 36/70', 'Gambar Kerja Standar Perumahan + Detail RAB per Unit', 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1000&q=80')">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=80" alt="Perumahan Tipe 36" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-navy-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-bold text-xs"><i class="fa-solid fa-search-plus"></i> Lihat Detail</span>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-1">
+                        <span class="text-[10px] font-bold text-gold-400 uppercase tracking-wider">Tipe Perumahan</span>
+                        <h4 class="text-base font-bold text-white">Rumah Efisien Tipe 36/70</h4>
+                        <p class="text-slate-400 text-xs">Optimasi material dengan estimasi biaya Rp 1.9 Juta/m².</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item rab group rounded-xl bg-navy-800 border border-slate-700/60 overflow-hidden cursor-pointer"
+                     onclick="openLightbox('Master Template RAB Excel', 'Format Rinci Pembagian Material Murni & Borongan Penuh', 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1000&q=80')">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80" alt="Laporan RAB Excel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-navy-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-bold text-xs"><i class="fa-solid fa-search-plus"></i> Lihat Detail</span>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-1">
+                        <span class="text-[10px] font-bold text-gold-400 uppercase tracking-wider">Dokumen RAB</span>
+                        <h4 class="text-base font-bold text-white">Laporan RAB & AHSP SNI</h4>
+                        <p class="text-slate-400 text-xs">Penyusunan volume akurat siap edit via Microsoft Excel.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item rumah group rounded-xl bg-navy-800 border border-slate-700/60 overflow-hidden cursor-pointer"
+                     onclick="openLightbox('Renovasi & Pengembangan Rumah', 'Gambar Denah Baru + RAB Perubahan Dinding & Atap', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80')">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" alt="Renovasi Rumah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-navy-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-bold text-xs"><i class="fa-solid fa-search-plus"></i> Lihat Detail</span>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-1">
+                        <span class="text-[10px] font-bold text-gold-400 uppercase tracking-wider">Rumah Tinggal</span>
+                        <h4 class="text-base font-bold text-white">Renovasi Dapur & Lantai 2</h4>
+                        <p class="text-slate-400 text-xs">Penambahan ruang atas tanpa membongkar struktur utama.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE RAB CALCULATOR -->
+    <section id="kalkulator" class="py-20 bg-navy-900 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-gold-500/30 shadow-2xl relative">
+                
+                <div class="text-center mb-8 space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-gold-500/10 text-gold-400 text-xs font-bold uppercase tracking-wider">Simulasi Instan</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Kalkulator Estimasi Kasar RAB Bangunan</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm">Hitung perkiraan biaya konstruksi & estimasi biaya jasa gambar/RAB secara otomatis.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- Form Input Calculator -->
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">1. Luas Bangunan (m²)</label>
+                            <div class="relative">
+                                <input type="number" id="calcArea" value="50" min="10" max="1000"
+                                       class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white font-bold focus:outline-none focus:border-gold-500 transition-colors">
+                                <span class="absolute right-4 top-3.5 text-xs font-bold text-slate-400">m²</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">2. Kualitas Spesifikasi Material</label>
+                            <select id="calcQuality" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white font-medium focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                                <option value="1900000">Sederhana / Subsidi (~ Rp 1,9 Juta / m²)</option>
+                                <option value="3200000" selected>Standar Menengah (~ Rp 3,2 Juta / m²)</option>
+                                <option value="4500000">Mewah / Premium (~ Rp 4,5 Juta / m²)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">3. Pilih Paket Jasa Teknis Kami</label>
+                            <select id="calcService" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white font-medium focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                                <option value="15000">Penyusunan Dokumen RAB Saja (Rp 15rb/m²)</option>
+                                <option value="25000">Gambar Kerja 2D Bestek Saja (Rp 25rb/m²)</option>
+                                <option value="35000" selected>Paket Komplit: Gambar 2D + RAB Detail (Rp 35rb/m²)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Output Results -->
+                    <div class="bg-navy-950 rounded-2xl p-6 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-3">Ringkasan Estimasi</h4>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-xs text-slate-400">
+                                <span>Estimasi Total Fisik Bangunan:</span>
+                                <span id="outBuildCost" class="font-bold text-slate-200">Rp 160.000.000</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-slate-400">
+                                <span>Estimasi Porsi Material (~60%):</span>
+                                <span id="outMatCost" class="font-semibold text-slate-300">Rp 96.000.000</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-slate-400">
+                                <span>Estimasi Upah Tukang (~40%):</span>
+                                <span id="outLaborCost" class="font-semibold text-slate-300">Rp 64.000.000</span>
+                            </div>
+                            
+                            <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+                                <div>
+                                    <span class="block text-xs text-gold-400 font-bold uppercase">Biaya Jasa Drafter & RAB</span>
+                                    <span class="text-[10px] text-slate-500">Hasil dokumen profesional</span>
+                                </div>
+                                <span id="outServiceCost" class="text-lg font-extrabold text-gold-400">Rp 1.750.000</span>
+                            </div>
+                        </div>
+
+                        <button id="sendCalcToWA" class="w-full mt-4 py-3 rounded-xl bg-gold-500 text-navy-950 font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Kirim Estimasi Ini ke WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500 text-center mt-6">
+                    *Hitungan di atas adalah estimasi acuan awal. Harga pasti konstruksi dan jasa disesuaikan setelah gambar denah & spesifikasi disepakati.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM PENAWARAN & KONTAK -->
+    <section id="kontak" class="py-20 bg-navy-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-12">
+                
+                <!-- Information Left -->
+                <div class="md:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Kontak & Konsultasi</span>
+                    <h2 class="text-3xl font-extrabold text-white">Siap Memulai Proyek Anda Dengan Rencana Matang?</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Hubungi kami untuk diskusi denah, pengetikan RAB, atau sekadar bertanya mengenai estimasi biaya bangunan Anda. Respon cepat & tanpa biaya konsultasi awal.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-navy-800 border border-slate-700 flex items-center justify-center text-gold-400">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">WhatsApp / Telepon</span>
+                                <span class="text-sm font-bold text-white">+62 812-3456-7890</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-navy-800 border border-slate-700 flex items-center justify-center text-gold-400">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Email Layanan</span>
+                                <span class="text-sm font-bold text-white">kontak@archiestimate.com</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-navy-800 border border-slate-700 flex items-center justify-center text-gold-400">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Area Layanan Jasa</span>
+                                <span class="text-sm font-bold text-white">Magelang, Jawa Tengah & Online Seluruh Indonesia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Right -->
+                <div class="md:col-span-7">
+                    <form id="waForm" class="glass-card rounded-2xl p-8 space-y-4 border border-slate-800">
+                        <h3 class="text-lg font-bold text-white mb-2">Formulir Permintaan Penawaran</h3>
+                        
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Nama Lengkap</label>
+                                <input type="text" id="formName" required placeholder="Contoh: Budi Santoso"
+                                       class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Lokasi Proyek</label>
+                                <input type="text" id="formLocation" placeholder="Contoh: Magelang / Semarang"
+                                       class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Jenis Layanan Yang Dibutuhkan</label>
+                                <select id="formService" class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                                    <option value="Jasa Gambar Kerja 2D Bestek">Gambar Kerja 2D Bestek</option>
+                                    <option value="Jasa Perhitungan RAB Detail">Perhitungan RAB Detail (Excel)</option>
+                                    <option value="Paket Komplit Gambar + RAB">Paket Komplit (Gambar 2D + RAB)</option>
+                                    <option value="Visualisasi 3D Render">Visualisasi 3D Render</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Estimasi Luas Bangunan (m²)</label>
+                                <input type="number" id="formArea" placeholder="Contoh: 70"
+                                       class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Catatan Tambahan / Pesan</label>
+                            <textarea id="formMessage" rows="3" placeholder="Ceritakan rencana bangunan Anda atau pertanyaan lainnya..."
+                                      class="w-full px-4 py-2.5 rounded-lg bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-500"></textarea>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-bold text-sm hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesan Penawaran via WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 Studio Drafter & RAB Specialist. Hak Cipta Dilindungi Undang-Undang.</p>
+            <p class="mt-1">Dibuat khusus untuk presisi perencanaan konstruksi & efisiensi budget bangunan.</p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="max-w-3xl w-full bg-navy-900 rounded-2xl border border-slate-700 overflow-hidden relative space-y-4 p-6">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Detail Portofolio" class="w-full h-80 object-cover rounded-xl">
+            <div>
+                <h3 id="lightboxTitle" class="text-xl font-bold text-white"></h3>
+                <p id="lightboxDesc" class="text-slate-400 text-sm mt-1"></p>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <a href="#kontak" onclick="closeLightbox()" class="px-5 py-2.5 rounded-lg bg-gold-500 text-navy-950 font-bold text-xs">Diskusi Proyek Serupa</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold-500', 'text-navy-950');
+                    b.classList.add('bg-navy-800', 'text-slate-300');
+                });
+                btn.classList.add('bg-gold-500', 'text-navy-950');
+                btn.classList.remove('bg-navy-800', 'text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.classList.contains(filter)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Lightbox Function
+        function openLightbox(title, desc, imgSrc) {
+            document.getElementById('lightboxTitle').innerText = title;
+            document.getElementById('lightboxDesc').innerText = desc;
+            document.getElementById('lightboxImg').src = imgSrc;
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.getElementById('lightbox').classList.add('flex');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.getElementById('lightbox').classList.remove('flex');
+        }
+
+        // RAB Calculator Logic
+        const calcArea = document.getElementById('calcArea');
+        const calcQuality = document.getElementById('calcQuality');
+        const calcService = document.getElementById('calcService');
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+        }
+
+        function calculateEstimates() {
+            const area = parseFloat(calcArea.value) || 0;
+            const qualityCost = parseFloat(calcQuality.value) || 0;
+            const serviceRate = parseFloat(calcService.value) || 0;
+
+            const totalBuild = area * qualityCost;
+            const matCost = totalBuild * 0.6;
+            const laborCost = totalBuild * 0.4;
+            const serviceCost = area * serviceRate;
+
+            document.getElementById('outBuildCost').innerText = formatRupiah(totalBuild);
+            document.getElementById('outMatCost').innerText = formatRupiah(matCost);
+            document.getElementById('outLaborCost').innerText = formatRupiah(laborCost);
+            document.getElementById('outServiceCost').innerText = formatRupiah(serviceCost);
+        }
+
+        [calcArea, calcQuality, calcService].forEach(el => el.addEventListener('input', calculateEstimates));
+        calculateEstimates();
+
+        // Send Calculator to WhatsApp
+        document.getElementById('sendCalcToWA').addEventListener('click', () => {
+            const area = calcArea.value;
+            const buildCost = document.getElementById('outBuildCost').innerText;
+            const serviceCost = document.getElementById('outServiceCost').innerText;
+            const phone = "6281234567890"; // Ganti nomor WA Anda di sini
+
+            const text = `Halo, saya ingin menanyakan simulasi RAB:${encodeURIComponent('\n')}` +
+                         `- Luas Bangunan: ${area} m²${encodeURIComponent('\n')}` +
+                         `- Perkiraan Fisik Bangunan: ${buildCost}${encodeURIComponent('\n')}` +
+                         `- Perkiraan Jasa Drafter/RAB: ${serviceCost}${encodeURIComponent('\n\n')}` +
+                         `Bisa tolong dibantu alur diskusi selanjutnya? Terima kasih.`;
+
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        });
+
+        // Contact Form WhatsApp Redirect
+        document.getElementById('waForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('formName').value;
+            const location = document.getElementById('formLocation').value;
+            const service = document.getElementById('formService').value;
+            const area = document.getElementById('formArea').value;
+            const msg = document.getElementById('formMessage').value;
+            const phone = "6281234567890"; // Ganti nomor WA Anda di sini
+
+            const text = `Halo, saya mengajukan permintaan penawaran:${encodeURIComponent('\n')}` +
+                         `- Nama: ${name}${encodeURIComponent('\n')}` +
+                         `- Lokasi Proyek: ${location}${encodeURIComponent('\n')}` +
+                         `- Layanan: ${service}${encodeURIComponent('\n')}` +
+                         `- Est. Luas: ${area} m²${encodeURIComponent('\n')}` +
+                         `- Pesan: ${msg}`;
+
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        });
+    </script>
+</body>
+</html>
